@@ -5,7 +5,12 @@ import { Photograph } from "@/components/photograph";
 import { photographs } from "@/lib/assets";
 import { availableDocuments } from "@/lib/asset-files";
 import { Reveal } from "@/components/reveal";
-export const metadata = { title: "About", alternates: { canonical: "/about" } };
+import { pageMetadata } from "@/lib/site-metadata";
+export const metadata = pageMetadata(
+  "About",
+  "Saksham Kumar Mishra is a Computer Engineering undergraduate at Thapar Institute, working between machine learning research and systems engineering.",
+  "/about",
+);
 export default function About() {
   return (
     <Reveal>

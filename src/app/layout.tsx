@@ -86,7 +86,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html
+      lang="en"
+      data-theme="dark"
+      // Anchors glide; Next.js uses this to make page changes start at the top.
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -103,6 +109,7 @@ export default function RootLayout({
           entries={allEntries().map((e) => ({
             label: e.title,
             href: `/${e.kind}/${e.slug}`,
+            keywords: [e.category, ...e.tags].join(" "),
           }))}
         />
         <main id="main">{children}</main>

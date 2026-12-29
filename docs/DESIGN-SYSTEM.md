@@ -4,11 +4,13 @@ The design pairs a charcoal technical canvas with warm editorial typography. Ins
 
 Tokens live in `src/app/globals.css`: dark canvas #101114, surface #191B20, text #F1EEE8, secondary #A4A6AF, copper #CF9874, and a lighter technical ink for legibility. Light mode uses warm paper #F3F0E9 and darker copper #925936. Borders, rather than shadows, establish structure.
 
-Fluid display sizes use clamp. Layout is centered at 1440px, with 7% desktop gutters and 6% mobile gutters. Mobile layouts become single-column below 700px; intermediate adaptations occur at 1000px. Primary targets are at least 40–44px, visible focus uses copper, and a skip link leads to main.
+Fluid display sizes use clamp. Layout is centered at 1440px, with 7% desktop gutters and 6% mobile gutters. Mobile layouts become single-column below 700px; intermediate adaptations occur at 1000px. No visible text is set below 11px at any width. Primary targets are at least 40–44px, visible focus uses copper, and a skip link leads to main.
 
 The six acts progress through introduction, researcher, engineer, journey, personal world, and invitation. The first act uses an interactive mathematical line field. Research uses journal rows; engineering uses larger alternating artwork/copy regions. Original CSS architectural arches evoke Delhi without licensed photography or film imagery. The hidden personal note is a keyboard-operable disclosure.
 
 Motion: brief entry reveal, section translation, directional hover cues, and a small menu fade. GSAP is loaded only on the homepage when reduced motion is not requested. The reduced-motion media query disables CSS animation, transitions, and smooth scrolling. There is no pinned section or loading screen.
+
+Project marks (`src/components/project-mark.tsx`) share a 48px grid, round 1.5px strokes, `--ink` structure and one `--accent` gesture. Large renderings use a thinner stroke on a faint grid. Projects without their own mark use their category's.
 
 ## Reference study
 

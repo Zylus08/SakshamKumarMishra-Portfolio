@@ -4,6 +4,7 @@ import { Explorer } from "@/components/explorer";
 import { CategoryCover } from "@/components/category-cover";
 import { writingCovers } from "@/lib/assets";
 import { Reveal } from "@/components/reveal";
+import { pageMetadata } from "@/lib/site-metadata";
 import { availableDocuments } from "@/lib/asset-files";
 const descriptions = {
   research: {
@@ -32,10 +33,11 @@ export async function generateMetadata({
 }) {
   const { collection } = await params;
   if (!kinds.includes(collection as Kind)) return {};
-  return {
-    title: collection[0].toUpperCase() + collection.slice(1),
-    alternates: { canonical: `/${collection}` },
-  };
+  return pageMetadata(
+    collection[0].toUpperCase() + collection.slice(1),
+    descriptions[collection as Kind].intro,
+    `/${collection}`,
+  );
 }
 export default async function Collection({
   params,

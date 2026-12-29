@@ -24,18 +24,23 @@ for (const [i, concept] of concepts.entries())
     `docs/identity-concepts/concept-${i + 1}.svg`,
     svg(concept.paths),
   );
-// The linear initials have the clearest letter separation at favicon scale.
-const chosen = svg(
-  concepts[0].paths + '<path d="M5 26h6" stroke="#cf9874" stroke-width="2"/>',
-);
+// Selected mark: an S drawn as a sigmoid in a measuring frame, on the 48px grid
+// used by the project marks. Keep the paths in step with src/components/brand-mark.tsx.
+const sigmoid = (radius) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><rect width="48" height="48" rx="${radius}" fill="#101114"/><g fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17V7h10M41 31v10H31" stroke="#f1eee8"/><path d="M9 36c18 0 12-24 30-24" stroke="#cf9874"/></g></svg>`;
+const chosen = sigmoid(8);
+fs.writeFileSync("docs/identity-concepts/concept-4.svg", chosen);
 fs.writeFileSync("src/app/icon.svg", chosen);
-for (const size of [16, 32, 64, 180])
-  await sharp(Buffer.from(chosen))
+for (const size of [16, 32, 64])
+  await sharp(Buffer.from(chosen), { density: 384 })
     .resize(size, size)
     .png()
-    .toFile(
-      size === 180 ? "public/apple-icon.png" : `public/favicon-${size}.png`,
-    );
+    .toFile(`public/favicon-${size}.png`);
+// Phones round the corners themselves, so the touch icon is a full square.
+await sharp(Buffer.from(sigmoid(0)), { density: 384 })
+  .resize(180, 180)
+  .png()
+  .toFile("public/apple-icon.png");
 const png = fs.readFileSync("public/favicon-32.png"),
   header = Buffer.alloc(22);
 header.writeUInt16LE(1, 2);
@@ -60,4 +65,5 @@ for (const [i, c] of concepts.entries()) {
   }
 }
 board += "</svg>";
+fs.mkdirSync("artifacts", { recursive: true });
 await sharp(Buffer.from(board)).png().toFile("artifacts/identity-concepts.png");

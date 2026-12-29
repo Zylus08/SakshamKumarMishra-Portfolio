@@ -14,7 +14,10 @@ import {
   validateAssetConfiguration,
 } from "../../src/lib/asset-files";
 import { documents, photographs, writingCovers } from "../../src/lib/assets";
+import { BrandMark } from "../../src/components/brand-mark";
 import { CategoryCover } from "../../src/components/category-cover";
+// .tmp is git-ignored, so a fresh clone does not have it yet.
+fs.mkdirSync(path.join(process.cwd(), ".tmp"), { recursive: true });
 test("all five configured profiles render exact safe URLs and accessible names", () => {
   const values = {
     github: "https://github.com/example-fixture",
@@ -239,4 +242,16 @@ test("configured authentic-photo path uses optimized responsive image markup", a
     );
     fs.rmSync(directory, { recursive: true });
   }
+});
+test("the header mark and every icon file share one drawing", () => {
+  const mark = renderToStaticMarkup(<BrandMark />);
+  const icon = fs.readFileSync("src/app/icon.svg", "utf8");
+  const paths = (svg: string) =>
+    [...svg.matchAll(/ d="([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(paths(mark).length, 2);
+  assert.deepEqual(paths(mark), paths(icon));
+  assert.equal(
+    icon,
+    fs.readFileSync("docs/identity-concepts/concept-4.svg", "utf8"),
+  );
 });

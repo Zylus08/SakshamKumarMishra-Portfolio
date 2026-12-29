@@ -32,13 +32,15 @@ Scroll reveals reuse the existing homepage system; reduced motion remains suppor
 
 ## Monogram and favicon
 
-Three original vector concepts are preserved in `docs/identity-concepts/`:
+The current logo is concept 4, chosen on 2026-12-30: an S drawn as a sigmoid curve inside a measuring frame, on the 48px grid used by the project marks. The header and footer version follows the theme; icon files keep a dark badge. The touch icon is a full square because phones round it themselves.
+
+The earlier vector concepts are also preserved in `docs/identity-concepts/`:
 
 1. Linear initials: separate geometric S, K, M. Best letter separation at 16px; clear at 32/64px.
 2. Shared-spine atelier: stronger vertical silhouette at 64px, but the K/M junction crowds at 16px.
 3. Framed wordmark: clear at 64px, but the frame consumes useful letter space at 16px.
 
-All three were rasterized and visually compared at 16, 32, and 64px on warm-paper and dark surfaces. Concept 1 was selected, with a restrained amber baseline. The dark badge keeps contrast consistent in both themes. The navbar/footer `BrandMark` uses identical vector paths beside the existing editorial SKM wordmark.
+All three were rasterized and visually compared at 16, 32, and 64px on warm-paper and dark surfaces. Concept 1, with a restrained amber baseline, was the logo until concept 4 replaced it. `BrandMark` uses the same paths as the icon files, beside the SKM wordmark; a unit test keeps them in step.
 
 `npm run identity:generate` regenerates:
 
