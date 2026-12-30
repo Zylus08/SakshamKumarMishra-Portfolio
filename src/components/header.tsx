@@ -1,14 +1,18 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Search, Sun, Moon, Menu, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { navigation, configuredSocials } from "@/lib/profile";
 import type { ProfessionalDocument } from "@/lib/assets";
+import { matchCommands, type Command } from "@/lib/command-search";
 import { ResumeMenu } from "./resume-menu";
 import { BrandMark } from "./brand-mark";
-type Command = { label: string; href?: string };
+const subscribeNever = () => () => {};
+const shortcutLabel = () =>
+  /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K";
+const serverShortcutLabel = () => "Ctrl K";
 export function Header({
   entries,
   documents,
@@ -27,6 +31,11 @@ export function Header({
     [selected, setSelected] = useState(0),
     [light, setLight] = useState(false);
   const reduced = useReducedMotion();
+  const shortcut = useSyncExternalStore(
+    subscribeNever,
+    shortcutLabel,
+    serverShortcutLabel,
+  );
   function toggleTheme() {
     const next = document.documentElement.dataset.theme !== "light";
     document.documentElement.dataset.theme = next ? "light" : "dark";
@@ -51,6 +60,32 @@ export function Header({
     return () => window.removeEventListener("keydown", handler);
   }, []);
   useEffect(() => {
+    // Glide only for in-page links. A global smooth scroll also animates keyboard
+    // focus, and browsers drop a link's jump while that glide is still running.
+    const root = document.documentElement;
+    let timer = 0;
+    const stop = () => {
+      window.clearTimeout(timer);
+      delete root.dataset.glide;
+    };
+    const start = (event: MouseEvent) => {
+      const link =
+        event.target instanceof Element &&
+        event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!link) return;
+      stop();
+      root.dataset.glide = "";
+      timer = window.setTimeout(stop, 3000);
+    };
+    document.addEventListener("click", start, true);
+    document.addEventListener("scrollend", stop);
+    return () => {
+      stop();
+      document.removeEventListener("click", start, true);
+      document.removeEventListener("scrollend", stop);
+    };
+  }, []);
+  useEffect(() => {
     if (open) {
       dialog.current?.showModal();
       input.current?.focus();
@@ -64,6 +99,13 @@ export function Header({
       document.body.style.overflow = old;
     };
   }, [open, menu]);
+  useEffect(() => {
+    // Keep the keyboard selection visible inside the scrolling result list.
+    if (open)
+      document
+        .getElementById(`command-${selected}`)
+        ?.scrollIntoView({ block: "nearest" });
+  }, [open, selected]);
   const commands: Command[] = [
     ...navigation.map((n) => ({ label: n.label, href: n.href })),
     ...entries,
@@ -72,18 +114,21 @@ export function Header({
       label: link.label,
       href: link.url,
     })),
+    ...documents.flatMap((doc) =>
+      doc.file ? [{ label: doc.title, href: doc.file, keywords: "pdf" }] : [],
+    ),
     { label: "Toggle theme" },
   ];
-  const matches = commands.filter((c) =>
-    c.label.toLowerCase().includes(query.toLowerCase()),
-  );
+  // The closed palette renders no results, keeping them out of every page.
+  const matches = open ? matchCommands(commands, query) : [];
   function run(command: Command) {
     setOpen(false);
     setQuery("");
     setSelected(0);
     setMenu(false);
     if (command.href) {
-      if (command.href.startsWith("https://"))
+      // PDFs and external profiles are not client-side routes.
+      if (/^(https:\/\/|\/documents\/)/.test(command.href))
         window.location.assign(command.href);
       else router.push(command.href);
     } else toggleTheme();
@@ -120,7 +165,7 @@ export function Header({
             aria-label="Open command palette"
           >
             <Search size={17} />
-            <kbd>⌘ K</kbd>
+            <kbd>{shortcut}</kbd>
           </button>
           <button
             onClick={toggleTheme}
@@ -195,7 +240,7 @@ export function Header({
           <input
             ref={input}
             aria-label="Search pages and work"
-            placeholder="Search pages, research, projects…"
+            placeholder="Search by title, topic or technology…"
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -239,8 +284,8 @@ export function Header({
               </button>
             ))}
           </div>
-          {!matches.length && (
-            <p role="status">No matches. Try “research” or “theme”.</p>
+          {open && !matches.length && (
+            <p role="status">No matches. Try “Rust”, “resume” or “theme”.</p>
           )}
           <p className="micro">↑ ↓ to select · enter to open · esc to close</p>
         </div>

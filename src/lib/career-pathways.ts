@@ -9,6 +9,13 @@ export const homepageProjectOrder = [
   "thermodynamic-evolution",
 ] as const;
 
+// The first three lead as illustrated panels; the rest are compact rows.
+export const homepagePanelCount = 3;
+
+export function firstSentence(text: string) {
+  return text.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? text;
+}
+
 export const projectPreviews: Record<string, string> = {
   tradecore:
     "A C++20 order-matching prototype built around bounded result storage and compile-time risk rules. The implementation pairs price-constrained fills with conservation assertions to make execution contracts inspectable.",

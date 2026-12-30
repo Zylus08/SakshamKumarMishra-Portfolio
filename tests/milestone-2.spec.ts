@@ -211,7 +211,8 @@ test("configured document fixture downloads with meaningful name and opens previ
     .click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe(documents[0].downloadName);
-  const previewPromise = context.waitForEvent("page");
+  // The page's own popup; Edge also opens its downloads tab in this context.
+  const previewPromise = page.waitForEvent("popup");
   await page
     .getByRole("link", {
       name: "Preview Software Engineering Resume (PDF, opens in a new tab)",

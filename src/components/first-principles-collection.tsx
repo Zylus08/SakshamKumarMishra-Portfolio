@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { ProjectMark } from "./project-mark";
 
 export interface FirstPrinciplesProject {
   id: string;
@@ -8,8 +9,6 @@ export interface FirstPrinciplesProject {
   layer: string;
   domain: string;
   description: string;
-  proofPoint: string;
-  tags: string[];
   metrics: { label: string; value: string }[];
   essayHref: string;
   essayLabel: string;
@@ -24,8 +23,6 @@ export const firstPrinciplesProjects: FirstPrinciplesProject[] = [
     domain: "SQL Execution",
     description:
       "A from-scratch C++20 analytical query engine with external-memory Grace Hash Join, hierarchical merge sort, and out-of-core spill management under strict memory budgets.",
-    proofPoint: "5.37 GB / 164M rows processed · 120/120 DuckDB differential tests passed",
-    tags: ["C++20", "Grace Hash Join", "External Sort", "DuckDB 2.0.0"],
     metrics: [
       { label: "Spilled Data", value: "3.74 GB" },
       { label: "Working Set", value: "-88.3%" },
@@ -42,8 +39,6 @@ export const firstPrinciplesProjects: FirstPrinciplesProject[] = [
     domain: "Language Interpretation",
     description:
       "A restricted, lifetime-safe C++ interpreter written in C++20. Employs an Abstract Validated Handle Reference Model to eliminate host pointer exposure while supporting RAII, templates, and STL.",
-    proofPoint: "1,614/1,614 checks passed · 258/258 MSVC differential programs matched",
-    tags: ["C++20", "Handle Reference Model", "RAII Chains", "Templates"],
     metrics: [
       { label: "MSVC Differentials", value: "258 / 258" },
       { label: "Total Checks", value: "1,614" },
@@ -60,8 +55,6 @@ export const firstPrinciplesProjects: FirstPrinciplesProject[] = [
     domain: "Neural Training",
     description:
       "An experimental PyTorch CPU training accelerator featuring AVX2 zero-mask kernels and autograd integration, backed by an Amdahl's Law forensic analysis of its 0.8504× throughput result.",
-    proofPoint: "29/29 bitwise numerical parity tests (L∞ = 0.0) · Amdahl bound verified",
-    tags: ["PyTorch", "AVX2 SIMD", "Zero-Mask", "Amdahl's Law"],
     metrics: [
       { label: "Stock Throughput", value: "0.8504×" },
       { label: "Amdahl Max", value: "1.0965×" },
@@ -78,8 +71,6 @@ export const firstPrinciplesProjects: FirstPrinciplesProject[] = [
     domain: "Model Inference",
     description:
       "A clean-room C++20 CPU inference runtime for quantized transformer LLMs with zero dependencies on llama.cpp, featuring AVX2 INT8 GEMV and DDR5 memory streaming.",
-    proofPoint: "16.82 tok/s sustained median · 1,061.4 MB peak RAM (saves 111 MB vs llama.cpp)",
-    tags: ["C++20", "Clean-Room Runtime", "Q4_K / Q6_K", "DDR5 Streaming"],
     metrics: [
       { label: "Sustained Speed", value: "16.82 tok/s" },
       { label: "Peak RAM", value: "1,061.4 MB" },
@@ -94,9 +85,6 @@ export function FirstPrinciplesCollection() {
   return (
     <div className="first-principles-collection" id="first-principles">
       <div className="first-principles-header">
-        <div className="first-principles-badge micro">
-          <i className="dot" /> SPECIAL EDITORIAL COLLECTION
-        </div>
         <p className="eyebrow">BUILT FROM FIRST PRINCIPLES</p>
         <div className="first-principles-title-row">
           <h3>
@@ -146,7 +134,10 @@ export function FirstPrinciplesCollection() {
               <span className="fp-domain micro">{project.domain}</span>
             </div>
             <div className="fp-card-body">
-              <h4>{project.name}</h4>
+              <div className="fp-card-title">
+                <ProjectMark slug={project.slug} category="" />
+                <h4>{project.name}</h4>
+              </div>
               <p>{project.description}</p>
               <div className="fp-metrics">
                 {project.metrics.map((m) => (
@@ -156,16 +147,11 @@ export function FirstPrinciplesCollection() {
                   </div>
                 ))}
               </div>
-              <p className="fp-proof-point micro">
-                <span>VERIFIED</span> · {project.proofPoint}
-              </p>
             </div>
             <div className="fp-card-footer">
-              <div className="tags">
-                {project.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
+              <p className="proof-point">
+                <span>Repository-reported</span>
+              </p>
               <div className="fp-card-actions">
                 <Link
                   href={`/projects/${project.slug}`}

@@ -3,14 +3,15 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Field } from "@/components/field";
 import { Reveal } from "@/components/reveal";
 import { Contact } from "@/components/contact";
-import { ContactForm } from "@/components/contact-form";
 import { Photograph } from "@/components/photograph";
 import { photographs } from "@/lib/assets";
 import { getEntries } from "@/lib/content";
 import { homepageProjects, resolvedPathways } from "@/lib/career-content";
+import { firstSentence, homepagePanelCount } from "@/lib/career-pathways";
 import { CareerPathways } from "@/components/career-pathways";
 import { FirstPrinciplesCollection } from "@/components/first-principles-collection";
 import { JourneyTimeline } from "@/components/journey-timeline";
+import { ProjectMark } from "@/components/project-mark";
 import { ExperienceStrip } from "@/components/experience-strip";
 import { proofFor, researchPreviews } from "@/lib/homepage-evidence";
 import {
@@ -20,7 +21,7 @@ import {
   siteDescription,
 } from "@/lib/site-metadata";
 import { availableDocuments } from "@/lib/asset-files";
-import { profile } from "@/lib/profile";
+import { configuredSocials, profile } from "@/lib/profile";
 export const metadata = {
   ...pageMetadata(siteTitle, siteDescription, "/"),
   title: { absolute: siteTitle },
@@ -49,6 +50,7 @@ export default function Home() {
             name: profile.name,
             url: canonicalOrigin,
             description: siteDescription,
+            sameAs: configuredSocials().map((link) => link.url),
           }),
         }}
       />
@@ -168,9 +170,9 @@ export default function Home() {
             All projects <ArrowUpRight size={17} />
           </Link>
         </div>
-        <CareerPathways pathways={resolvedPathways()} />
+        <FirstPrinciplesCollection />
         <div className="project-stack">
-          {projects.map((e, i) => (
+          {projects.slice(0, homepagePanelCount).map((e, i) => (
             <Link
               data-reveal
               key={e.slug}
@@ -178,32 +180,7 @@ export default function Home() {
               href={`/projects/${e.slug}`}
             >
               <div className="project-art" aria-hidden="true">
-                {e.slug === "project-janus" ? (
-                  <div className="chess-grid">
-                    {Array.from({ length: 64 }, (_, j) => (
-                      <span key={j}>
-                        {j === 27 ? "♞" : j === 36 ? "♔" : ""}
-                      </span>
-                    ))}
-                  </div>
-                ) : e.slug === "tradecore" ? (
-                  <div className="order-bars">
-                    {Array.from({ length: 12 }, (_, j) => (
-                      <i
-                        key={j}
-                        style={{ width: `${25 + ((j * 17) % 70)}%` }}
-                      />
-                    ))}
-                  </div>
-                ) : (
-                  <div className="broker-art">
-                    <span>{e.tags[0]}</span>
-                    <b>→</b>
-                    <span>{e.tags[1]}</span>
-                    <b>→</b>
-                    <span>{e.tags[2]}</span>
-                  </div>
-                )}
+                <ProjectMark slug={e.slug} category={e.category} size={168} />
               </div>
               <div className="project-copy">
                 <p className="micro">
@@ -225,8 +202,31 @@ export default function Home() {
               </div>
             </Link>
           ))}
+          {projects.slice(homepagePanelCount).map((e, i) => (
+            <Link
+              data-reveal
+              key={e.slug}
+              className="project-row"
+              href={`/projects/${e.slug}`}
+            >
+              <ProjectMark slug={e.slug} category={e.category} />
+              <div>
+                <p className="micro">
+                  BUILD / 0{homepagePanelCount + i + 1} · {e.category}
+                </p>
+                <h3>{e.title}</h3>
+              </div>
+              <div>
+                <p>{firstSentence(e.preview)}</p>
+                <p className="proof-point">
+                  <span>{e.proof.classification}</span> · {e.proof.label}
+                </p>
+              </div>
+              <ArrowUpRight className="row-arrow" size={24} />
+            </Link>
+          ))}
         </div>
-        <FirstPrinciplesCollection />
+        <CareerPathways pathways={resolvedPathways()} />
       </section>
       <JourneyTimeline />
       <section className="section personal" data-reveal>
@@ -282,8 +282,7 @@ export default function Home() {
           <br />
           There’s always room to explore.
         </p>
-        <Contact />
-        <ContactForm />
+        <Contact prominent />
         <span className="invitation-star" aria-hidden="true">
           ✳
         </span>

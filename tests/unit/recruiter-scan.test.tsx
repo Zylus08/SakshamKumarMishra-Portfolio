@@ -8,9 +8,11 @@ import {
 } from "../../src/lib/homepage-evidence";
 import {
   careerPathways,
+  firstSentence,
   projectPreviews,
   homepageProjectOrder,
 } from "../../src/lib/career-pathways";
+import { journeyMilestones } from "../../src/lib/journey";
 import { experienceHighlights } from "../../src/lib/experience";
 import {
   canonicalOrigin,
@@ -74,6 +76,11 @@ test("shortlist descriptors are distinct navigation copy and the Quant trio lead
       assert.notEqual(text, researchPreviews[p.slugs[index]]);
     }
   assert.equal(new Set(careerPathways.flatMap((p) => p.rationales)).size, 12);
+  for (const preview of Object.values(projectPreviews)) {
+    const short = firstSentence(preview);
+    assert.ok(short.endsWith(".") && short.length < preview.length, short);
+    assert.ok(preview.startsWith(short));
+  }
 });
 
 test("experience types, expected graduation and canonical identity stay explicit", () => {
@@ -83,7 +90,12 @@ test("experience types, expected graduation and canonical identity stay explicit
     ["May–Aug 2025", "Jan–Jun 2026", "Aug 2026–present", "Since Aug 2024"],
   );
   assert.equal(experienceHighlights[3].role, "B.E. · expected June 2028");
-  assert.ok(experienceHighlights.every((e) => e.href === "#journey"));
+  for (const { href } of experienceHighlights)
+    assert.ok(
+      href === "#journey" ||
+        journeyMilestones.some((m) => href === `#journey-${m.id}`),
+      href,
+    );
   assert.doesNotMatch(
     JSON.stringify(experienceHighlights),
     /ISRO|IIT Ropar|Professor|accepted|patent/,

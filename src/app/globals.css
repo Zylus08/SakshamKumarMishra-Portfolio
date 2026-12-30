@@ -22,8 +22,11 @@ html[data-theme="light"] {
 * {
   box-sizing: border-box;
 }
-html {
+/* Legibility floor: no visible text below 11px at any width (DECISIONS.md, D-006). */
+html[data-glide] {
   scroll-behavior: smooth;
+}
+html {
   scroll-padding-top: 100px;
 }
 body {
@@ -96,7 +99,7 @@ p {
 .status,
 kbd {
   font-family: var(--font-mono), monospace;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.07em;
 }
 .eyebrow {
@@ -172,7 +175,7 @@ kbd {
   min-height: 44px;
 }
 .utilities kbd {
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted);
 }
 .utilities .mobile-toggle {
@@ -194,7 +197,7 @@ kbd {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 9px;
+  font-size: 11px;
 }
 .dot {
   display: inline-block;
@@ -211,7 +214,7 @@ kbd {
 }
 .hero-copy .eyebrow {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   margin-bottom: 20px;
 }
 .hero h1 {
@@ -279,13 +282,15 @@ kbd {
   line-height: 1.5;
 }
 .experience-strip .micro {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0;
 }
 .experience-strip a:hover strong {
   color: var(--accent);
 }
 .project-copy .proof-point,
+.fp-card-footer .proof-point,
+.project-row .proof-point,
 .research-row .proof-point {
   font-size: 12px;
   line-height: 1.7;
@@ -309,7 +314,7 @@ kbd {
     font-size: 11px;
   }
   .experience-strip span {
-    font-size: 10px;
+    font-size: 11px;
   }
 }
 .button {
@@ -375,10 +380,10 @@ kbd {
   justify-content: space-between;
   align-items: center;
   padding: 14px 18px;
-  font-size: 8px;
+  font-size: 11px;
 }
 .field-bottom button {
-  font-size: 10px;
+  font-size: 11px;
   min-height: 30px;
 }
 .hero-bottom {
@@ -429,7 +434,7 @@ kbd {
   max-width: 520px;
 }
 .status {
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted);
   display: inline-block;
   margin-top: 16px;
@@ -529,63 +534,10 @@ kbd {
 .tags span {
   border: 1px solid var(--line);
   padding: 3px 8px;
-  font-size: 9px;
+  font-size: 11px;
 }
 .project-copy .text-link {
   margin-top: 30px;
-}
-.chess-grid {
-  display: grid;
-  grid-template-columns: repeat(8, 24px);
-  transform: rotate(-15deg);
-  border: 1px solid var(--line);
-}
-.chess-grid span {
-  width: 24px;
-  height: 24px;
-  background: var(--surface);
-  font-size: 24px;
-  line-height: 24px;
-  color: var(--accent);
-}
-.chess-grid span:nth-child(16n + 2),
-.chess-grid span:nth-child(16n + 4),
-.chess-grid span:nth-child(16n + 6),
-.chess-grid span:nth-child(16n + 8),
-.chess-grid span:nth-child(16n + 9),
-.chess-grid span:nth-child(16n + 11),
-.chess-grid span:nth-child(16n + 13),
-.chess-grid span:nth-child(16n + 15) {
-  background: var(--line);
-}
-.order-bars {
-  width: 70%;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.order-bars i {
-  height: 9px;
-  background: var(--technical);
-  opacity: 0.6;
-}
-.order-bars i:nth-child(n + 7) {
-  background: var(--accent);
-  align-self: flex-end;
-}
-.broker-art {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--font-mono), monospace;
-  font-size: 9px;
-}
-.broker-art span {
-  border: 1px solid var(--line);
-  padding: 22px 9px;
-}
-.broker-art b {
-  color: var(--accent);
 }
 .journey {
   display: grid;
@@ -631,6 +583,8 @@ kbd {
 }
 .journey-event {
   position: relative;
+  /* Clears the sticky header, including the reveal offset. */
+  scroll-margin-top: 32px;
   padding: 0 0 36px;
 }
 .journey-event::before {
@@ -652,7 +606,7 @@ kbd {
 .journey-category {
   margin: 16px 0 8px;
   color: var(--technical);
-  font-size: 9px;
+  font-size: 11px;
 }
 .journey-category-education,
 .journey-category-leadership {
@@ -705,7 +659,7 @@ kbd {
     left: -27px;
   }
   .journey-date {
-    font-size: 10px;
+    font-size: 11px;
   }
   .journey-event {
     padding-bottom: 32px;
@@ -807,7 +761,7 @@ kbd {
   margin-top: 15px;
 }
 .footer > .micro {
-  font-size: 8px;
+  font-size: 11px;
   line-height: 2.4;
   text-align: right;
 }
@@ -998,6 +952,9 @@ kbd {
 .prose h2:first-child {
   margin-top: 0;
 }
+.prose > section > h2:first-child {
+  margin-top: 45px;
+}
 .prose h3 {
   font-size: 23px;
   margin: 30px 0 15px;
@@ -1028,9 +985,12 @@ kbd {
 }
 .prose code {
   font-family: var(--font-mono), monospace;
-  font-size: 0.85em;
+  font-size: max(11px, 0.85em);
 }
 .prose img,
+.prose pre code {
+  font-size: inherit;
+}
 .article-cover {
   max-width: 100%;
   height: auto;
@@ -1059,6 +1019,7 @@ kbd {
   flex: 1 1 90px;
 }
 .diagram small {
+  font-size: 11px;
   display: block;
   color: var(--accent);
   font-family: var(--font-mono);
@@ -1070,7 +1031,7 @@ kbd {
 }
 figcaption {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted);
   margin-top: 25px;
 }
@@ -1125,7 +1086,7 @@ td {
   position: absolute;
   bottom: 25px;
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 1px;
 }
 .interest-section {
@@ -1143,7 +1104,7 @@ td {
 .interest-list small {
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   margin-right: 20px;
 }
 .about-contact {
@@ -1222,7 +1183,7 @@ td {
   color: var(--accent);
 }
 .palette .micro {
-  font-size: 8px;
+  font-size: 11px;
   margin-top: 20px;
 }
 .mobile-nav {
@@ -1314,7 +1275,7 @@ td {
     padding-bottom: 25px;
   }
   .hero-top {
-    font-size: 7px;
+    font-size: 11px;
   }
   .hero-top > span:last-child {
     display: none;
@@ -1362,16 +1323,16 @@ td {
   .field-label,
   .field-bottom {
     padding: 12px 8px;
-    font-size: 7px;
+    font-size: 11px;
   }
   .field-bottom .micro {
-    font-size: 7px;
+    font-size: 11px;
   }
   .field-bottom button {
-    font-size: 9px;
+    font-size: 11px;
   }
   .hero-bottom {
-    font-size: 7px;
+    font-size: 11px;
     gap: 10px;
   }
   .hero-bottom a {
@@ -1391,7 +1352,7 @@ td {
     font-size: 13px;
   }
   .eyebrow {
-    font-size: 9px;
+    font-size: 11px;
     margin-bottom: 22px;
   }
   .research-row {
@@ -1409,7 +1370,7 @@ td {
     font-size: 12px;
   }
   .research-row .micro {
-    font-size: 8px;
+    font-size: 11px;
   }
   .project-panel {
     grid-template-columns: 1fr;
@@ -1502,10 +1463,10 @@ td {
   }
   .explorer-controls select {
     max-width: 150px;
-    font-size: 10px;
+    font-size: 11px;
   }
   .filters button {
-    font-size: 10px;
+    font-size: 11px;
   }
   .article-layout {
     display: block;
@@ -1524,7 +1485,7 @@ td {
     margin: 0;
   }
   .contents a {
-    font-size: 10px;
+    font-size: 11px;
     padding: 3px 0;
   }
   .contents nav {
@@ -1548,7 +1509,7 @@ td {
     padding: 16px;
   }
   .diagram span {
-    font-size: 10px;
+    font-size: 11px;
   }
   .about-monogram {
     min-height: 300px;
@@ -1580,7 +1541,7 @@ td {
   }
   .mobile-nav small {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     color: var(--accent);
     margin-right: 20px;
   }
@@ -1645,7 +1606,7 @@ td {
 }
 .social-mark {
   font-family: var(--font-mono), monospace;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--accent);
 }
 .resume-menu {
@@ -1757,7 +1718,7 @@ td {
   line-height: 1.2;
 }
 .photo-fallback .micro {
-  font-size: 9px;
+  font-size: 11px;
 }
 .photo-compact {
   width: 155px;
@@ -1898,9 +1859,6 @@ td {
   top: 80px;
   bottom: auto;
   font-size: 65px;
-}
-.invitation > .contact-form {
-  max-width: 760px;
 }
 @media (max-width: 1100px) {
   .hero-intro {
@@ -2182,7 +2140,8 @@ td {
   font-size: clamp(21px, 2vw, 28px);
   line-height: 1.2;
 }
-.personal .personal-redirect p {
+.personal .personal-redirect p,
+.next-reading .personal-redirect p {
   margin: 16px 0 22px;
   font-size: 13px;
 }
@@ -2237,7 +2196,7 @@ td {
 
 /* Career reading lists sit within the engineering act, using existing tokens. */
 .career-pathways {
-  margin: 0 0 72px;
+  margin-block: 40px 0;
   scroll-margin-top: 110px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -2356,16 +2315,9 @@ td {
 
 /* Special Editorial Collection: Built from First Principles */
 .first-principles-collection {
-  margin: 72px 0 0;
-  padding: 48px 0 16px;
+  margin-block: 0 56px;
+  padding: 32px 0 0;
   border-top: 1px solid var(--line);
-}
-.first-principles-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--accent);
-  margin-bottom: 12px;
 }
 .first-principles-title-row {
   display: flex;
@@ -2447,11 +2399,14 @@ td {
 .fp-layer {
   color: var(--technical);
   text-transform: uppercase;
-  font-size: 10px;
+  font-size: 11px;
 }
 .fp-domain {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
+}
+.fp-card-body {
+  flex: 1;
 }
 .fp-card-body h4 {
   font-size: 24px;
@@ -2489,16 +2444,7 @@ td {
 .fp-metric-label {
   color: var(--muted);
   margin-top: 3px;
-  font-size: 9px;
-}
-.fp-proof-point {
-  margin-bottom: 16px;
   font-size: 11px;
-  color: var(--muted);
-}
-.fp-proof-point span {
-  color: var(--accent);
-  font-weight: 600;
 }
 .fp-card-footer {
   display: flex;
@@ -2527,4 +2473,193 @@ td {
     gap: 18px;
   }
 }
+/* Next reading at the end of an article; cards reuse .personal-redirect. */
+.next-reading {
+  margin-top: 72px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+/* Matches .prose h2, so it does not outrank the article’s own sections. */
+.section .next-reading h2 {
+  font-size: 30px;
+  letter-spacing: -0.03em;
+}
+@media (max-width: 700px) {
+  .section .next-reading h2 {
+    font-size: 28px;
+  }
+  .hero-bottom {
+    flex-wrap: wrap;
+  }
+}
 
+/* Compact homepage: later projects as rows, earlier journey years folded. */
+.fp-card-footer .proof-point {
+  margin-top: 0;
+}
+.project-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 2fr) minmax(0, 3fr) 24px;
+  gap: 30px;
+  align-items: center;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+.project-row h3 {
+  font-size: 24px;
+  letter-spacing: -0.035em;
+  margin-top: 8px;
+}
+.project-row p:not(.micro, .proof-point) {
+  font-size: 14px;
+}
+.project-row .proof-point {
+  margin-top: 8px;
+}
+.project-row:hover .row-arrow {
+  transform: translate(3px, -3px);
+  color: var(--accent);
+}
+.journey-earlier {
+  margin-bottom: 40px;
+}
+.journey-earlier > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.journey-earlier > summary::-webkit-details-marker {
+  display: none;
+}
+.journey-earlier > summary:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.journey-earlier[open] > summary {
+  margin-bottom: 32px;
+}
+.journey-earlier[open] .journey-show,
+.journey-earlier:not([open]) .journey-hide {
+  display: none;
+}
+@media (max-width: 700px) {
+  .project-row {
+    grid-template-columns: 40px minmax(0, 1fr) 20px;
+    gap: 8px 16px;
+  }
+  .project-row > div {
+    grid-column: 2;
+  }
+  .project-row > .row-arrow {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .project-row p:not(.micro, .proof-point) {
+    font-size: 13px;
+  }
+}
+
+/* Project marks: one line-art family (src/components/project-mark.tsx). */
+.project-mark {
+  flex-shrink: 0;
+  display: block;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mark-accent {
+  stroke: var(--accent);
+}
+.project-art {
+  background-image:
+    linear-gradient(var(--surface) 1px, transparent 1px),
+    linear-gradient(90deg, var(--surface) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: center;
+}
+.project-art .project-mark {
+  stroke-width: 0.7;
+}
+.fp-card-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.fp-card-title h4 {
+  margin: 0;
+}
+.page-heading .project-mark {
+  margin-bottom: 28px;
+  stroke-width: 1.2;
+}
+.entry-marked {
+  grid-template-columns: 48px 1fr 130px;
+}
+.entry-marked .project-mark {
+  margin-bottom: 10px;
+}
+@media (max-width: 700px) {
+  .entry-marked {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+/* Scroll and disclosure polish. Native scrolling is never intercepted. */
+.reading-progress {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .reading-progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      height: 2px;
+      z-index: 50;
+      background: var(--accent);
+      transform-origin: left;
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+  .journey-earlier::details-content {
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .journey-earlier[open]::details-content {
+    opacity: 1;
+  }
+  @starting-style {
+    .journey-earlier[open]::details-content {
+      opacity: 0;
+    }
+  }
+  :is(.first-principles-card, .project-panel, .project-row, .entry):hover
+    .mark-accent {
+    animation: mark-draw 0.7s ease-out;
+  }
+}
+@keyframes reading-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes mark-draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}

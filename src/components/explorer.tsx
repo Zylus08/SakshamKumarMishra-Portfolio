@@ -9,6 +9,7 @@ import {
 import Link from "next/link";
 import { List, LayoutGrid, ArrowUpRight, Search } from "lucide-react";
 import { filterEntries, type ExplorerItem } from "@/lib/explorer-filter";
+import { ProjectMark } from "@/components/project-mark";
 import { projectCategories } from "@/lib/project-categories";
 
 function subscribeCategory(callback: () => void) {
@@ -194,8 +195,15 @@ export function Explorer({
         >
           <div className={grid ? "entries grid" : "entries"}>
             {filtered.map((e, i) => (
-              <Link href={`/${kind}/${e.slug}`} className="entry" key={e.slug}>
+              <Link
+                href={`/${kind}/${e.slug}`}
+                className={kind === "projects" ? "entry entry-marked" : "entry"}
+                key={e.slug}
+              >
                 <span className="entry-index">
+                  {kind === "projects" && (
+                    <ProjectMark slug={e.slug} category={e.category} />
+                  )}
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div>

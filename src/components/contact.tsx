@@ -1,10 +1,10 @@
 import { profile } from "@/lib/profile";
 import Link from "next/link";
 import { SocialLinks } from "./social-links";
-export function Contact() {
+export function Contact({ prominent = false }: { prominent?: boolean }) {
   return (
     <div className="contact-links">
-      <Link className="text-link" href="/contact">
+      <Link className={prominent ? "button" : "text-link"} href="/contact">
         Start a conversation ↗
       </Link>
       {profile.email ? (

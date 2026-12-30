@@ -11,6 +11,10 @@ test("eleven journey milestones expose chronological dates, overlaps, roles and 
   await expect(journey).toBeVisible();
   const events = journey.locator(".journey-event");
   await expect(events).toHaveCount(11);
+  // Earlier years start folded; the latest year is always open.
+  await expect(events.filter({ visible: true })).toHaveCount(5);
+  await journey.locator(".journey-earlier > summary").click();
+  await expect(events.filter({ visible: true })).toHaveCount(11);
   expect(
     await events.evaluateAll((els) =>
       els.map((el) => el.getAttribute("data-milestone")),
@@ -61,7 +65,8 @@ test("eleven journey milestones expose chronological dates, overlaps, roles and 
     "invitation",
   ]);
   await expect(page.locator(".career-tabs [role=tab]")).toHaveCount(4);
-  await expect(page.locator(".project-panel")).toHaveCount(7);
+  await expect(page.locator(".project-panel")).toHaveCount(3);
+  await expect(page.locator(".project-row")).toHaveCount(4);
   await expect(page.locator(".research-row")).toHaveCount(3);
   await expect(page.locator(".desktop-nav > a")).toHaveCount(5);
 });
@@ -74,6 +79,9 @@ test("journey is keyboard navigable with stable reduced-motion geometry", async 
   await page.evaluate(() => document.fonts.ready);
   const journey = page.locator("#journey");
   const before = await journey.boundingBox();
+  const summary = journey.locator(".journey-earlier > summary");
+  await summary.focus();
+  await page.keyboard.press("Enter");
   const first = journey.getByRole("link").first();
   await first.focus();
   await expect(first).toBeFocused();
@@ -107,6 +115,7 @@ test("journey years remain readable and accessible at mobile and desktop sizes",
       await page.evaluate(() => document.fonts.ready);
       const journey = page.locator("#journey");
       await journey.scrollIntoViewIfNeeded();
+      await journey.locator(".journey-earlier > summary").click();
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
@@ -125,11 +134,9 @@ test("journey years remain readable and accessible at mobile and desktop sizes",
       if (width === 320 || width === 1440) {
         await page.setViewportSize({ width, height: 2600 });
         for (const year of ["2024", "2025", "2026"]) {
-          const group = journey
-            .locator(".journey-year")
-            .filter({
-              has: page.getByRole("heading", { name: year, exact: true }),
-            });
+          const group = journey.locator(".journey-year").filter({
+            has: page.getByRole("heading", { name: year, exact: true }),
+          });
           await group.evaluate((el) =>
             window.scrollTo({
               top: window.scrollY + el.getBoundingClientRect().top - 120,

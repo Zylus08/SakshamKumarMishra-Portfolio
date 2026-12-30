@@ -1,11 +1,11 @@
 import { ContactForm } from "@/components/contact-form";
 import { SocialLinks } from "@/components/social-links";
-export const metadata = {
-  title: "Contact",
-  description:
-    "Start a conversation about research, engineering, or an interesting question.",
-  alternates: { canonical: "/contact" },
-};
+import { pageMetadata } from "@/lib/site-metadata";
+export const metadata = pageMetadata(
+  "Contact",
+  "Start a conversation about research, engineering, or an interesting question.",
+  "/contact",
+);
 export default function ContactPage() {
   return (
     <div className="section contact-page">

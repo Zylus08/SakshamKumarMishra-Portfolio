@@ -11,18 +11,20 @@ export function Reveal({ children }: { children: React.ReactNode }) {
         if (!active) return;
         gsap.registerPlugin(ScrollTrigger);
         const ctx = gsap.context(() => {
-          gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) =>
+          gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
+            // Never nudge what the visitor can already see.
+            if (el.getBoundingClientRect().top < window.innerHeight) return;
             gsap.fromTo(
               el,
               { y: 24 },
               {
                 y: 0,
-                duration: 1,
-                ease: "power2.out",
+                duration: 0.8,
+                ease: "power3.out",
                 scrollTrigger: { trigger: el, start: "top 92%", once: true },
               },
-            ),
-          );
+            );
+          });
         }, ref);
         cleanup = () => ctx.revert();
       },

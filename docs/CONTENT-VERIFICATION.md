@@ -13,7 +13,7 @@
 - [x] Exact GitHub and LinkedIn URLs supplied and integrated in Milestone 2.1; LeetCode and CSES also supplied. Codeforces remains unconfigured.
 - [ ] Supply and approve CV PDF.
 - [x] Supplied SWE, ML/AI, and Quant résumé PDFs integrated unchanged in Milestone 2.2; academic CV remains missing.
-- [ ] Resolve education discrepancy: supplied résumés state IIT Bombay, while the original brief and website state TIET. Review résumé claims and embedded links before public launch; integration does not independently verify them.
+- [x] Education discrepancy resolved: on 2026-12-30 all four PDFs name Thapar Institute, matching the website. Other résumé claims and embedded links still need the owner’s review.
 - [x] Five authentic photographs visually identified and integrated across six requested placements; About and Research Notes share the sole outdoor black-sweater source.
 - [x] Record selected public repositories, reviewed commits, contribution scope, and conservative independent-exploration status in the M3 audit reports. Review dates are not project inception dates.
 - [ ] Confirm H-STAR expansion, scientific objective, methods, data, evaluation, and results.

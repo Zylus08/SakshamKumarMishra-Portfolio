@@ -24,15 +24,15 @@ test("experience, Quant ordering and evidence hierarchy remain distinct from pat
   await expect(strip).toContainText("expected June 2028");
   expect(
     await page
-      .locator(".project-panel")
+      .locator(".project-panel, .project-row")
       .evaluateAll((els) => els.map((e) => e.getAttribute("href"))),
   ).toEqual(homepageProjectOrder.map((s) => `/projects/${s}`));
-  await expect(page.locator(".project-panel .proof-point")).toHaveCount(7);
+  await expect(page.locator(".project-stack .proof-point")).toHaveCount(7);
   await expect(page.locator(".research-row .proof-point")).toHaveCount(3);
   await expect(page.locator(".research-row .status")).toHaveCount(3);
   const previews = await page
     .locator(
-      ".project-copy > p:not(.micro):not(.proof-point), .research-row > div > p:not(.micro):not(.proof-point)",
+      ".project-row p:not(.micro):not(.proof-point), .project-copy > p:not(.micro):not(.proof-point), .research-row > div > p:not(.micro):not(.proof-point)",
     )
     .allTextContents();
   for (const p of careerPathways) {
@@ -48,7 +48,20 @@ test("experience, Quant ordering and evidence hierarchy remain distinct from pat
   }
   await strip.getByRole("link").first().focus();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/#journey$/);
+  // The strip's first entry sits in a folded year; following it reveals it.
+  await expect(page).toHaveURL(/#journey-iit-jodhpur$/);
+  await expect(page.locator("#journey-iit-jodhpur")).toBeInViewport();
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          document
+            .querySelector("#journey-iit-jodhpur")!
+            .getBoundingClientRect().top -
+          document.querySelector(".header")!.getBoundingClientRect().bottom,
+      ),
+    )
+    .toBeGreaterThanOrEqual(0);
   await expect(page.locator(".journey-event")).toHaveCount(11);
   await expect(page.locator("main section")).toHaveCount(6);
 });

@@ -12,12 +12,17 @@ import {
   BenchmarkTable,
   TableScroll,
 } from "@/components/diagram";
+import { ProjectMark } from "@/components/project-mark";
+import { NextReading } from "@/components/next-reading";
+import { relatedEntries } from "@/lib/related";
 import { ArticleContents } from "@/components/article-contents";
 import {
   articleHeadings,
   rehypeArticleHeadings,
   rehypeArticleScrollRegions,
 } from "@/lib/article-headings";
+// Unknown addresses get the static 404; content is only read at build time.
+export const dynamicParams = false;
 export function generateStaticParams() {
   return allEntries().map((e) => ({ collection: e.kind, slug: e.slug }));
 }
@@ -51,10 +56,14 @@ export default async function Detail({
   const headings = articleHeadings(e.body);
   return (
     <article className="section detail">
+      <div className="reading-progress" aria-hidden="true" />
       <Link className="text-link" href={`/${e.kind}`}>
         ← Back to {e.kind}
       </Link>
       <header className="page-heading">
+        {e.kind === "projects" && (
+          <ProjectMark slug={e.slug} category={e.category} size={64} />
+        )}
         <p className="eyebrow">
           {e.category} / {e.status}
         </p>
@@ -124,6 +133,7 @@ export default async function Detail({
           )}
         </div>
       </div>
+      <NextReading entries={relatedEntries(e, allEntries())} />
     </article>
   );
 }

@@ -28,7 +28,7 @@ On machines with a full system drive, install with `npm ci --cache .npm-cache` a
 
 ## Implemented
 
-- Five primary pages and 29 MDX research/project detail pages (24 projects and five research records).
+- Five primary pages and 37 MDX detail pages (28 projects, seven research records and two essays).
 - Six-act homepage with original SVG signal study, GSAP scroll reveals, authentic-photo slots with editorial fallbacks, and project layouts.
 - Dark-first persistent theme, responsive navigation, keyboard command palette, category/search/status filters, and project list/grid view.
 - Validated MDX, mathematics, code blocks, technical notes, diagrams, benchmark tables, reading time, and section navigation.
@@ -40,15 +40,26 @@ On machines with a full system drive, install with `npm ci --cache .npm-cache` a
 
 ## Content integrity
 
-Milestone 3 integrates 24 public-source project entries and three substantive research notes with commit-pinned evidence and explicit evaluation limits. H-STAR and MobileLoRA remain unfeatured **Verification pending** records. Source inspection is distinguished from repository-reported results and independently run tests; private implementation and research are not published. No publication acceptance, affiliation, trading profit, or performance benchmark is invented. Professional URLs belong in `profile.socials` in `src/lib/profile.ts`; PDF/photo metadata belongs in `src/lib/assets.ts`. Unconfigured profiles are hidden and asset slots have honest empty states. The writing archive is deliberately empty.
+Milestone 3 integrated 24 public-source project entries and three substantive research notes with commit-pinned evidence and explicit evaluation limits. H-STAR and MobileLoRA remain unfeatured **Verification pending** records. Source inspection is distinguished from repository-reported results and independently run tests; private implementation and research are not published. No publication acceptance, affiliation, trading profit, or performance benchmark is invented. Professional URLs belong in `profile.socials` in `src/lib/profile.ts`; PDF/photo metadata belongs in `src/lib/assets.ts`. Unconfigured profiles are hidden and asset slots have honest empty states. The writing archive holds two engineering essays, on AXIOM and PRAXIS.
 
 ## Documentation
+
+Start here:
+
+- [Instructions](INSTRUCTIONS.md): run, edit, test and release the site
+- [Plans](PLANS.md): what is next, in priority order
+- [Decisions](DECISIONS.md): choices that should not be undone by accident
+- [Changes](CHANGES.md): what changed and how it was checked
+- [CLAUDE.md](CLAUDE.md): rules for AI coding agents
+
+Reference:
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Design system](docs/DESIGN-SYSTEM.md)
 - [Content authoring](docs/CONTENT-AUTHORING.md)
 - [Verification checklist](docs/CONTENT-VERIFICATION.md)
-- [Deployment](docs/DEPLOYMENT.md)
+- [Deployment to Vercel](docs/DEPLOYMENT.md)
+- [Deployment to Cloudflare](docs/CLOUDFLARE.md)
 - [Milestone 1 testing history](docs/TESTING.md)
 - [Identity and photography](docs/IDENTITY-ASSETS.md)
 - [Resume library](docs/RESUME-LIBRARY.md)

@@ -35,7 +35,7 @@ test("career selections expose matching cases and authentic documents", async ({
   ).toHaveCount(5);
   expect(
     await page
-      .locator(".project-panel")
+      .locator(".project-panel, .project-row")
       .evaluateAll((links) => links.map((a) => a.getAttribute("href"))),
   ).toEqual(homepageProjectOrder.map((slug) => `/projects/${slug}`));
   for (const pathway of careerPathways) {

@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // The account is chosen at deploy time with CLOUDFLARE_ACCOUNT_ID.
+  "name": "sakshamkumarmishra-portfolio",
+  "main": ".open-next/worker.js",
+  "build": { "command": "node scripts/build-worker.mjs" },
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  // Required by "wrangler preview", which Cloudflare runs for pull requests.
+  "previews": {},
+}
