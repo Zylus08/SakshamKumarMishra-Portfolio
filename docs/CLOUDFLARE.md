@@ -72,7 +72,7 @@ Add the `workers.dev` address to `CONTACT_ALLOWED_ORIGINS`, or the form will rej
 
 - Content is built in. Deploy again after changing anything in `src/content` or `public`.
 - Images are served at their original size, because no Cloudflare Images binding is set up.
-- Canonical links still point to `www.sakshamkumarmishra.cv`.
+- Canonical links always point to `sakshamkumarmishra.cv`, also on preview copies. The `www` redirect is a Redirect Rule in the Cloudflare dashboard.
 
 ## Undo a deployment
 

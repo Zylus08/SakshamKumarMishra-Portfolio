@@ -13,6 +13,8 @@ import {
   TableScroll,
 } from "@/components/diagram";
 import { ProjectMark } from "@/components/project-mark";
+import { JsonLd } from "@/components/json-ld";
+import { entryStructuredData } from "@/lib/structured-data";
 import { NextReading } from "@/components/next-reading";
 import { relatedEntries } from "@/lib/related";
 import { ArticleContents } from "@/components/article-contents";
@@ -38,7 +40,7 @@ export async function generateMetadata({
   const e = await entryFor(params);
   return e
     ? {
-        ...pageMetadata(e.title, e.summary, `/${e.kind}/${e.slug}`),
+        ...pageMetadata(e.title, e.summary, `/${e.kind}/${e.slug}`, "article"),
         robots:
           e.status === "Verification pending"
             ? { index: false, follow: true }
@@ -56,6 +58,9 @@ export default async function Detail({
   const headings = articleHeadings(e.body);
   return (
     <article className="section detail">
+      {e.status !== "Verification pending" && (
+        <JsonLd data={entryStructuredData(e)} />
+      )}
       <div className="reading-progress" aria-hidden="true" />
       <Link className="text-link" href={`/${e.kind}`}>
         ← Back to {e.kind}

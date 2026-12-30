@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-// SEO canonical host is separate from the existing application/contact origin policy.
-export const canonicalOrigin = "https://www.sakshamkumarmishra.cv";
+// The address search engines and link previews use. Cloudflare redirects www here.
+export const canonicalOrigin = "https://sakshamkumarmishra.cv";
 export const siteTitle =
   "Saksham Kumar Mishra — Quantitative Systems, ML & Research";
 export const siteDescription =
@@ -10,13 +10,14 @@ export function pageMetadata(
   title: string,
   description: string,
   path: string,
+  type: "website" | "article" = "website",
 ): Metadata {
   return {
     title,
     description,
     alternates: { canonical: path },
     openGraph: {
-      type: "website",
+      type,
       title,
       description,
       url: `${canonicalOrigin}${path}`,

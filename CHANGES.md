@@ -2,6 +2,12 @@
 
 Newest first. Earlier milestones are documented in the reports under `docs/`.
 
+## 2026-12-31: Main domain and search
+
+- Search tags, the sitemap and link previews now use `sakshamkumarmishra.cv`. `www` redirects there through Cloudflare.
+- Structured data describes Saksham, the site and each article, with breadcrumbs. Unverified work is left out.
+- Research, Projects and Writing have specific search descriptions, and the sitemap includes review dates.
+
 ## 2026-12-30: Cloudflare support
 
 - Cloudflare builds from GitHub use the connected Worker's name and build the site themselves, with no dashboard settings.

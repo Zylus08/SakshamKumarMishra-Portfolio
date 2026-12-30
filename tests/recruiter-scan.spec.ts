@@ -121,7 +121,7 @@ test("recruiter metadata, OG image, canonical host and historical Kamish URL agr
   );
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain(canonicalOrigin + "/projects/hydra-stream");
-  expect(sitemap).not.toContain("https://sakshamkumarmishra.cv");
+  expect(sitemap).not.toContain("https://www.sakshamkumarmishra.cv");
   expect(sitemap).not.toContain("/research/h-star");
   expect(await (await request.get("/robots.txt")).text()).toContain(
     canonicalOrigin + "/sitemap.xml",

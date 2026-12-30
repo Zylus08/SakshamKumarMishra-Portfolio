@@ -17,7 +17,6 @@ These need facts or approval that are not in the repository.
 
 ## Later
 
-- [ ] Add `Article` structured data to detail pages.
 - [ ] Add an RSS feed once writing is regular.
 - [ ] Run the checks in GitHub Actions on every push.
 - [ ] Split `globals.css` (about 2,500 lines, with rules for the same component in several places) by area, with no visual change.

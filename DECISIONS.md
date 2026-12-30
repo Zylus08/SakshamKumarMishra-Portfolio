@@ -4,6 +4,12 @@ Choices that shape the site, newest first. Add an entry when a future editor cou
 
 D-001 to D-005 were made in earlier milestones and are summarised here from `docs/`. D-006 to D-014 were made on 2026-12-30.
 
+## D-015: The main domain is the canonical host
+
+`https://sakshamkumarmishra.cv` is the official address in search tags, structured data, the sitemap and link previews. Made on 2026-12-31, when the domain moved to Cloudflare.
+
+**Redirect:** a Cloudflare Redirect Rule sends `www` to the same page on the main domain. It needs the proxied `www` DNS record, and neither is managed by this repository.
+
 ## D-014: Cloudflare copies use OpenNext
 
 The site can also run on Cloudflare Workers through `@opennextjs/cloudflare`, which wraps the normal Next.js build.
@@ -72,7 +78,7 @@ The four cards previously said "VERIFIED".
 
 ## D-005: `www` is the canonical host
 
-`canonicalOrigin` is `https://www.sakshamkumarmishra.cv`. The apex domain should redirect to it. The contact form accepts both.
+Superseded by D-015.
 
 ## D-004: Contact email is off unless explicitly configured
 

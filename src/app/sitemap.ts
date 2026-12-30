@@ -10,6 +10,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter(
         (e) => e.status !== "Verification pending" && e.status !== "Draft",
       )
-      .map((e) => ({ url: `${origin}/${e.kind}/${e.slug}` })),
+      .map((e) => ({
+        url: `${origin}/${e.kind}/${e.slug}`,
+        ...(e.date && { lastModified: e.date }),
+      })),
   ];
 }
