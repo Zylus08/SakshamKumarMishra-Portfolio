@@ -4,13 +4,12 @@ Choices that shape the site, newest first. Add an entry when a future editor cou
 
 D-001 to D-005 were made in earlier milestones and are summarised here from `docs/`. D-006 to D-013 were made on 2026-12-30.
 
-## D-013: The SKM logo is a framed sigmoid
+## D-013: Keep the original SKM initials
 
-An S drawn as the sigmoid curve, inside a measuring frame, replaces the three small initials.
+The logo stays as the linear S, K and M with a copper baseline, in the header, footer and icon files.
 
-**Why:** the initials ran together at 16px and did not match the project marks. The curve stays clear at tab size and points to the machine-learning work.
-**Cost:** it reads as a curve before an S, so it sits beside the "SKM." wordmark wherever there is room.
-**To change it:** edit `scripts/generate-identity.mjs` and `src/components/brand-mark.tsx`, then run `npm run identity:generate`.
+**Considered:** a framed sigmoid S that matched the project marks and was clearer at 16px. The owner preferred the original initials.
+**Keep in step:** `src/components/brand-mark.tsx` and `scripts/generate-identity.mjs` hold the same drawing, and a unit test compares them.
 
 ## D-012: Smooth scrolling without a scroll library
 

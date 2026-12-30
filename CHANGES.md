@@ -2,11 +2,6 @@
 
 Newest first. Earlier milestones are documented in the reports under `docs/`.
 
-## 2026-12-30: New SKM logo
-
-- A framed sigmoid S replaces the initials in the header, footer, browser tab icons and phone home-screen icon.
-- In the header and footer it follows the light or dark theme.
-
 ## 2026-12-30: Project marks and scrolling
 
 - Added a matching line-art mark for each homepage project, plus one per project category. They appear on the homepage, the Projects page and case studies, and the copper stroke draws itself on hover.
