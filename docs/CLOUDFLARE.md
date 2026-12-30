@@ -1,6 +1,6 @@
 # Deploy to Cloudflare Workers
 
-The site runs on Cloudflare as a Worker named `saksham-portfolio`, using the OpenNext adapter. This is separate from the Vercel deployment: neither updates the other.
+The site runs on Cloudflare as a Worker named `sakshamkumarmishra-portfolio`, using the OpenNext adapter. This is separate from the Vercel deployment: neither updates the other.
 
 ## Before you deploy
 
@@ -39,10 +39,28 @@ npm run cf:deploy
 Check the deployed copy, using the address the last command printed:
 
 ```powershell
-npm run cf:check -- https://saksham-portfolio.your-subdomain.workers.dev
+npm run cf:check -- https://sakshamkumarmishra-portfolio.your-subdomain.workers.dev
 ```
 
 A brand-new address can return 404 for some pages during its first minute. Wait, then check again.
+
+To publish a separate copy under another name, add it to the command:
+
+```powershell
+npm run cf:deploy -- --name another-name
+```
+
+## Automatic builds from GitHub
+
+Cloudflare can build each push. In the Worker's **Settings > Build**, use:
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run cf:build` |
+| Deploy command | `npx wrangler deploy` |
+
+- **The build command is required for production.** Without it, `wrangler deploy` stops with "Could not find compiled Open Next config". Previews build themselves if it is missing, through `scripts/build-worker.mjs`.
+- **The names must match.** `name` in `wrangler.jsonc` has to equal the connected Worker's name, or Cloudflare fails the build.
 
 ## Contact form
 

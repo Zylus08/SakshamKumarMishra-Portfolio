@@ -4,6 +4,7 @@ Newest first. Earlier milestones are documented in the reports under `docs/`.
 
 ## 2026-12-30: Cloudflare support
 
+- Cloudflare builds from GitHub use the connected Worker's name, and previews build the Worker when the dashboard has no build command.
 - Added a Cloudflare Workers build, a deploy command and an automated check of every page and asset. See `docs/CLOUDFLARE.md`.
 - Upgraded Next.js from 16.4.5 to 16.5.3, which the Cloudflare adapter requires. This also applies to Vercel.
 - Unknown project, research and writing addresses now return the prebuilt 404 page.
