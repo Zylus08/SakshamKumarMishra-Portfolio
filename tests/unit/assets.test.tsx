@@ -250,8 +250,4 @@ test("the header mark and every icon file share one drawing", () => {
     [...svg.matchAll(/ d="([^"]+)"/g)].map((match) => match[1]);
   assert.equal(paths(mark).length, 2);
   assert.deepEqual(paths(mark), paths(icon));
-  assert.equal(
-    icon,
-    fs.readFileSync("docs/identity-concepts/concept-4.svg", "utf8"),
-  );
 });

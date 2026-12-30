@@ -8,11 +8,6 @@ Newest first. Earlier milestones are documented in the reports under `docs/`.
 - Upgraded Next.js from 16.4.5 to 16.5.3, which the Cloudflare adapter requires. This also applies to Vercel.
 - Unknown project, research and writing addresses now return the prebuilt 404 page.
 
-## 2026-12-30: New SKM logo
-
-- A framed sigmoid S replaces the initials in the header, footer, browser tab icons and phone home-screen icon.
-- In the header and footer it follows the light or dark theme.
-
 ## 2026-12-30: Project marks and scrolling
 
 - Added a matching line-art mark for each homepage project, plus one per project category. They appear on the homepage, the Projects page and case studies, and the copper stroke draws itself on hover.
