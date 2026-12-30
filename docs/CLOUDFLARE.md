@@ -52,14 +52,9 @@ npm run cf:deploy -- --name another-name
 
 ## Automatic builds from GitHub
 
-Cloudflare can build each push. In the Worker's **Settings > Build**, use:
+Connect the repository to the Worker in Cloudflare and keep the default commands. Production and pull request builds both build the site themselves, through `scripts/build-worker.mjs`. Setting the build command to `npm run cf:build` also works; the site is still built only once.
 
-| Setting | Value |
-| --- | --- |
-| Build command | `npm run cf:build` |
-| Deploy command | `npx wrangler deploy` |
-
-- **The build command is required for production.** Without it, `wrangler deploy` stops with "Could not find compiled Open Next config". Previews build themselves if it is missing, through `scripts/build-worker.mjs`.
+- **Keep the OpenNext config in `cloudflare/`.** When it is in the project root, `wrangler deploy` hands over to OpenNext before anything is built and fails with "Could not find compiled Open Next config".
 - **Keep the `previews` block.** Cloudflare builds pull requests with `npx wrangler preview`, which stops if `wrangler.jsonc` has no `previews` entry, even an empty one.
 - **The names must match.** `name` in `wrangler.jsonc` has to equal the connected Worker's name, or Cloudflare fails the build.
 

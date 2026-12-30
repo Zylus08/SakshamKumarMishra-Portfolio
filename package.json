@@ -13,7 +13,7 @@
     "format": "prettier --write .",
     "test:mdx": "node scripts/validate-mdx.mjs",
     "test:unit": "tsx --test tests/unit/*.test.tsx",
-    "cf:build": "opennextjs-cloudflare build && opennextjs-cloudflare populateCache local",
+    "cf:build": "opennextjs-cloudflare build --openNextConfigPath cloudflare/open-next.config.ts && opennextjs-cloudflare populateCache local",
     "cf:check": "node scripts/check-cloudflare.mjs",
     "cf:deploy": "opennextjs-cloudflare deploy",
     "identity:generate": "node scripts/generate-identity.mjs"

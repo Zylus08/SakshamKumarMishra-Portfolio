@@ -38,6 +38,7 @@ Portfolio of Saksham Kumar Mishra: Next.js 16 App Router, React 19, TypeScript, 
 ## Cloudflare
 
 - The Worker cannot read `src/content` or `public` at request time. Keep every page prerendered and `dynamicParams = false`.
+- Keep `cloudflare/open-next.config.ts` out of the project root, or Cloudflare's production builds fail. See `docs/CLOUDFLARE.md`.
 - `npm run cf:deploy` publishes to a real account. Never run it without the owner's approval of the account.
 - Keep `next` within the versions `@opennextjs/cloudflare` accepts.
 
