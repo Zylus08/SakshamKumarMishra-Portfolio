@@ -2,7 +2,16 @@
 
 Choices that shape the site, newest first. Add an entry when a future editor could reasonably undo the choice by accident. Mark an old entry "Superseded by D-xxx" instead of deleting it.
 
-D-001 to D-005 were made in earlier milestones and are summarised here from `docs/`. D-006 to D-013 were made on 2026-12-30.
+D-001 to D-005 were made in earlier milestones and are summarised here from `docs/`. D-006 to D-014 were made on 2026-12-30.
+
+## D-014: Cloudflare copies use OpenNext
+
+The site can also run on Cloudflare Workers through `@opennextjs/cloudflare`, which wraps the normal Next.js build.
+
+**Why not vinext:** Cloudflare recommends it for new projects, but it was in beta and replaces the Next.js build with Vite. OpenNext keeps one build for both hosts.
+**Cost:** it needs Next.js 16.5.2 or later, so the project moved from 16.4.5 to 16.5.3. OpenNext does not fully support Windows, though the build works there.
+**Unknown addresses:** `dynamicParams = false`, because Workers cannot read the content folder to render them.
+**Revisit when:** vinext leaves beta.
 
 ## D-013: Keep the original SKM initials
 

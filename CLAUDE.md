@@ -35,6 +35,12 @@ Portfolio of Saksham Kumar Mishra: Next.js 16 App Router, React 19, TypeScript, 
 - Animation must stop under `prefers-reduced-motion`, and content must be readable without JavaScript.
 - The homepage has exactly six `main section` elements, seven featured projects (three panels, then four rows) and three featured research notes. Tests and `validate:content` enforce this.
 
+## Cloudflare
+
+- The Worker cannot read `src/content` or `public` at request time. Keep every page prerendered and `dynamicParams = false`.
+- `npm run cf:deploy` publishes to a real account. Never run it without the owner's approval of the account.
+- Keep `next` within the versions `@opennextjs/cloudflare` accepts.
+
 ## Checks
 
 Commands are in [INSTRUCTIONS.md](INSTRUCTIONS.md). Before calling work done, run content, MDX, unit, typecheck, lint, build and Playwright.
