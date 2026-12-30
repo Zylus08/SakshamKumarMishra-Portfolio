@@ -85,4 +85,4 @@ git restore docs/assets
 
 ## Release
 
-Follow [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Add an entry to [CHANGES.md](CHANGES.md) first. Live contact email has its own guide: [docs/M4-EMAIL-DEPLOYMENT-GUIDE.md](docs/M4-EMAIL-DEPLOYMENT-GUIDE.md).
+Follow [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for Vercel or [docs/CLOUDFLARE.md](docs/CLOUDFLARE.md) for Cloudflare. Add an entry to [CHANGES.md](CHANGES.md) first. Live contact email has its own guide: [docs/M4-EMAIL-DEPLOYMENT-GUIDE.md](docs/M4-EMAIL-DEPLOYMENT-GUIDE.md).

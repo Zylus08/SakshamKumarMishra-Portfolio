@@ -13,6 +13,9 @@
     "format": "prettier --write .",
     "test:mdx": "node scripts/validate-mdx.mjs",
     "test:unit": "tsx --test tests/unit/*.test.tsx",
+    "cf:build": "opennextjs-cloudflare build && opennextjs-cloudflare populateCache local",
+    "cf:check": "node scripts/check-cloudflare.mjs",
+    "cf:deploy": "opennextjs-cloudflare deploy",
     "identity:generate": "node scripts/generate-identity.mjs"
   },
   "dependencies": {
@@ -25,7 +28,7 @@
     "katex": "0.19.1",
     "lucide-react": "1.70.0",
     "motion": "14.10.1",
-    "next": "16.4.5",
+    "next": "16.5.3",
     "next-mdx-remote": "6.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -36,16 +39,18 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
+    "@opennextjs/cloudflare": "1.21.2",
     "@playwright/test": "1.65.0",
     "@types/node": "26.6.6",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.4.5",
+    "eslint-config-next": "16.5.3",
     "prettier": "3.9.10",
+    "sharp": "0.35.5",
     "tsx": "4.23.15",
     "typescript": "6.0.3",
-    "sharp": "0.35.5"
+    "wrangler": "4.177.0"
   },
   "engines": {
     "node": ">=24 <25"

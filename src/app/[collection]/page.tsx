@@ -23,6 +23,8 @@ const descriptions = {
       "Research notes, engineering observations, and thoughts that take the longer way home.",
   },
 };
+// Unknown addresses get the static 404; content is only read at build time.
+export const dynamicParams = false;
 export function generateStaticParams() {
   return kinds.map((collection) => ({ collection }));
 }

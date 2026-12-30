@@ -21,6 +21,8 @@ import {
   rehypeArticleHeadings,
   rehypeArticleScrollRegions,
 } from "@/lib/article-headings";
+// Unknown addresses get the static 404; content is only read at build time.
+export const dynamicParams = false;
 export function generateStaticParams() {
   return allEntries().map((e) => ({ collection: e.kind, slug: e.slug }));
 }
