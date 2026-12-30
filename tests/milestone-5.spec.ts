@@ -169,3 +169,67 @@ test("in-page links glide while other scrolling stays immediate", async ({
   await expect(target).toBeInViewport();
   await expect(html).toHaveCSS("scroll-behavior", "auto");
 });
+test("search engines get one address, dated sitemap and valid structured data", async ({
+  page,
+  request,
+}) => {
+  const graph = async () => {
+    const scripts = page.locator('script[type="application/ld+json"]');
+    await expect(scripts).toHaveCount(1);
+    return JSON.parse((await scripts.textContent())!)["@graph"];
+  };
+  await page.goto("/");
+  const [person, website] = await graph();
+  expect(person).toMatchObject({
+    "@type": "Person",
+    name: "Saksham Kumar Mishra",
+    url: canonicalOrigin,
+  });
+  expect(person.sameAs).toHaveLength(4);
+  expect((await request.get(new URL(person.image).pathname)).status()).toBe(
+    200,
+  );
+  expect(website.publisher["@id"]).toBe(person["@id"]);
+
+  await page.goto("/projects/axiom");
+  const url = `${canonicalOrigin}/projects/axiom`;
+  const [article, breadcrumbs] = await graph();
+  expect(article).toMatchObject({ headline: "AXIOM", url });
+  expect(article.author["@id"]).toBe(person["@id"]);
+  expect(breadcrumbs.itemListElement).toHaveLength(3);
+  await expect(page.locator("link[rel=canonical]")).toHaveAttribute(
+    "href",
+    url,
+  );
+  await expect(page.locator('meta[property="og:type"]')).toHaveAttribute(
+    "content",
+    "article",
+  );
+
+  // Unverified work is not described to search engines.
+  await page.goto("/research/h-star");
+  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(
+    0,
+  );
+
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain(`<loc>${url}</loc>`);
+  expect(sitemap).toContain("<lastmod>2026-11-19</lastmod>");
+  const descriptions = new Set<string>();
+  for (const route of [
+    "/",
+    "/research",
+    "/projects",
+    "/writing",
+    "/about",
+    "/contact",
+  ]) {
+    await page.goto(route);
+    const description = await page
+      .locator("meta[name=description]")
+      .getAttribute("content");
+    expect(description!.length, route).toBeLessThanOrEqual(175);
+    descriptions.add(description!);
+  }
+  expect(descriptions.size).toBe(6);
+});

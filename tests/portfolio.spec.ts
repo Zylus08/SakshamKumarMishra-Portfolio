@@ -138,7 +138,7 @@ test("metadata, 404 and writing directory", async ({ page, request }) => {
   await expect(page.locator(".entry")).toHaveCount(2);
   await expect(page.locator("link[rel=canonical]")).toHaveAttribute(
     "href",
-    "https://www.sakshamkumarmishra.cv/writing",
+    "https://sakshamkumarmishra.cv/writing",
   );
   expect((await request.get("/missing-page")).status()).toBe(404);
   expect((await request.get("/research/missing")).status()).toBe(404);

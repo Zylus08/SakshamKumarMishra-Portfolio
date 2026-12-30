@@ -100,7 +100,7 @@ test("experience types, expected graduation and canonical identity stay explicit
     JSON.stringify(experienceHighlights),
     /ISRO|IIT Ropar|Professor|accepted|patent/,
   );
-  assert.equal(canonicalOrigin, "https://www.sakshamkumarmishra.cv");
+  assert.equal(canonicalOrigin, "https://sakshamkumarmishra.cv");
   assert.match(siteTitle, /Saksham Kumar Mishra/);
   const metadata = pageMetadata(
     "Kamish",

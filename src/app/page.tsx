@@ -14,14 +14,10 @@ import { JourneyTimeline } from "@/components/journey-timeline";
 import { ProjectMark } from "@/components/project-mark";
 import { ExperienceStrip } from "@/components/experience-strip";
 import { proofFor, researchPreviews } from "@/lib/homepage-evidence";
-import {
-  canonicalOrigin,
-  pageMetadata,
-  siteTitle,
-  siteDescription,
-} from "@/lib/site-metadata";
+import { pageMetadata, siteTitle, siteDescription } from "@/lib/site-metadata";
 import { availableDocuments } from "@/lib/asset-files";
-import { configuredSocials, profile } from "@/lib/profile";
+import { JsonLd } from "@/components/json-ld";
+import { homeStructuredData } from "@/lib/structured-data";
 export const metadata = {
   ...pageMetadata(siteTitle, siteDescription, "/"),
   title: { absolute: siteTitle },
@@ -41,19 +37,7 @@ export default function Home() {
   );
   return (
     <Reveal>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Person",
-            name: profile.name,
-            url: canonicalOrigin,
-            description: siteDescription,
-            sameAs: configuredSocials().map((link) => link.url),
-          }),
-        }}
-      />
+      <JsonLd data={homeStructuredData()} />
       <section className="hero section">
         <div className="hero-top micro">
           <span>

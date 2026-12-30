@@ -11,16 +11,22 @@ const descriptions = {
     title: "Questions worth pursuing.",
     intro:
       "Machine intelligence, representation, and the constraints that make research interesting.",
+    search:
+      "Research notes by Saksham Kumar Mishra on EEG representation learning, chess evaluation, language model inference and software analysis, with methods and limitations.",
   },
   projects: {
     title: "Thinking through building.",
     intro:
       "Experiments in machine learning, systems, and performance-oriented engineering.",
+    search:
+      "Projects by Saksham Kumar Mishra: C++20 systems, trading and risk simulators, machine learning and research software, with source code and stated limitations.",
   },
   writing: {
     title: "Notes from the margins.",
     intro:
       "Research notes, engineering observations, and thoughts that take the longer way home.",
+    search:
+      "Engineering essays by Saksham Kumar Mishra on database internals, C++ interpreters, memory safety and systems design.",
   },
 };
 // Unknown addresses get the static 404; content is only read at build time.
@@ -37,7 +43,7 @@ export async function generateMetadata({
   if (!kinds.includes(collection as Kind)) return {};
   return pageMetadata(
     collection[0].toUpperCase() + collection.slice(1),
-    descriptions[collection as Kind].intro,
+    descriptions[collection as Kind].search,
     `/${collection}`,
   );
 }
