@@ -60,6 +60,7 @@ Cloudflare can build each push. In the Worker's **Settings > Build**, use:
 | Deploy command | `npx wrangler deploy` |
 
 - **The build command is required for production.** Without it, `wrangler deploy` stops with "Could not find compiled Open Next config". Previews build themselves if it is missing, through `scripts/build-worker.mjs`.
+- **Keep the `previews` block.** Cloudflare builds pull requests with `npx wrangler preview`, which stops if `wrangler.jsonc` has no `previews` entry, even an empty one.
 - **The names must match.** `name` in `wrangler.jsonc` has to equal the connected Worker's name, or Cloudflare fails the build.
 
 ## Contact form
